@@ -1,0 +1,32 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node / build artifacts (none expected, but defensive)
+node_modules/
+dist/
+.cache/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Privacy: contract PDF contains cedulas and private data
+# DO NOT commit. Only the cropped floor plan (in site/images/floor-plan.png) is published.
+Local 1A.pdf
+*.pdf
+
+# Large source photos (5-6 MB each, replaced by optimized versions in site/images/)
+images/original/
+
+# Generated preview screenshots (re-generatable, large)
+plans/preview-*.png
+plans/redesign-*.png
+plans/plan-*.png
+
+# Empty stub left behind after moving images to site/
+images/gallery/
