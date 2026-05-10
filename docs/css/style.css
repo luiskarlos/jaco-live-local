@@ -433,6 +433,85 @@ section { padding: var(--space-5) 0; }
 }
 .card p { color: var(--c-ink-soft); margin: 0; font-size: 0.95rem; line-height: 1.65; }
 
+/* ---------- Inspiration — business-idea renders ---------- */
+.inspiration {
+  background: var(--c-cream-2);
+  position: relative;
+}
+.inspiration-grid {
+  display: grid; gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) { .inspiration-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); } }
+@media (min-width: 1024px) { .inspiration-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.insp-card {
+  display: flex; flex-direction: column;
+  background: var(--c-cream);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.insp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-img);
+}
+.insp-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--c-cream-2);
+  overflow: hidden;
+  cursor: zoom-in;
+  border: 0; padding: 0; width: 100%;
+  display: block;
+}
+.insp-card__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.insp-card__media:hover img,
+.insp-card__media:focus-visible img { transform: scale(1.05); }
+
+.insp-card__body {
+  padding: var(--space-3) var(--space-2) var(--space-3);
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.insp-card__kicker {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+  margin: 0;
+}
+.insp-card__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--c-ink);
+  margin: 0;
+}
+.insp-card__desc {
+  color: var(--c-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.inspiration__note {
+  text-align: center;
+  margin-top: var(--space-4);
+  color: var(--c-ink-mute);
+  font-size: 0.88rem;
+  font-style: italic;
+  max-width: 56ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* ---------- Gallery — vertical collage feel ---------- */
 .gallery-section {
   background: var(--c-cream);

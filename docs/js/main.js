@@ -86,10 +86,16 @@
   }
 
   // ---------- Gallery lightbox ----------
-  var gallery = document.getElementById('js-gallery');
+  // Supports the main gallery (#js-gallery) and the inspiration grid
+  // (#js-inspiration) — each is treated as its own set so the
+  // prev/next arrows loop within the originating section.
   var lb = document.getElementById('js-lightbox');
-  if (gallery && lb) {
-    var items = Array.prototype.slice.call(gallery.querySelectorAll('.gallery__item'));
+  var gallery = document.getElementById('js-gallery');
+  var inspiration = document.getElementById('js-inspiration');
+  if ((gallery || inspiration) && lb) {
+    var galleryItems = gallery ? Array.prototype.slice.call(gallery.querySelectorAll('.gallery__item')) : [];
+    var inspItems = inspiration ? Array.prototype.slice.call(inspiration.querySelectorAll('.insp-card__media[data-img]')) : [];
+    var items = galleryItems;
     var lbImg = document.getElementById('js-lightbox-img');
     var lbSource = document.getElementById('js-lightbox-source');
     var lbCaption = document.getElementById('js-lightbox-caption');
@@ -134,8 +140,11 @@
       else if (e.key === 'ArrowRight') show(current + 1);
     }
 
-    items.forEach(function (btn, i) {
-      btn.addEventListener('click', function () { open(i); });
+    galleryItems.forEach(function (btn, i) {
+      btn.addEventListener('click', function () { items = galleryItems; open(i); });
+    });
+    inspItems.forEach(function (btn, i) {
+      btn.addEventListener('click', function () { items = inspItems; open(i); });
     });
     btnClose.addEventListener('click', close);
     btnPrev.addEventListener('click', function () { show(current - 1); });
